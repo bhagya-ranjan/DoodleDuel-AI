@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* ---- Palette: 5 colors, each with one job ---- */
+  --ink-0: #05070b;        /* deepest background */
+  --ink-1: #0b0e14;        /* base background */
+  --ink-2: #12161f;        /* raised surface (cards, panels) */
+  --ink-3: #1b212e;        /* hover / active surface */
+  --ink-border: #262d3d;   /* hairline borders */
+
+  --paper: #edeff4;        /* primary text / "ink on paper" */
+  --paper-dim: #9aa3b5;    /* secondary text */
+  --paper-faint: #5d647a;  /* tertiary / placeholder text */
+
+  --accent: #7c5cff;       /* violet -- active turn, primary actions */
+  --accent-soft: #7c5cff26;
+  --accent-strong: #9a82ff;
+
+  --warn: #ffb84d;         /* amber -- timer urgency, mid-warning */
+  --warn-soft: #ffb84d22;
+
+  --danger: #ff5c5c;       /* red -- critical timer, errors */
+  --danger-soft: #ff5c5c22;
+
+  --success: #4ade80;      /* green -- correct guess, positive state */
+  --success-soft: #4ade8022;
+
+  /* ---- Type ---- */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* ---- Spacing scale ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* ---- Shadow ---- */
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 8px 32px rgba(0, 0, 0, 0.45);
+
+  /* ---- shadcn/ui theme tokens ----
+     This app is always dark (no light/dark toggle -- the whole product
+     is intentionally dark-themed), so these live directly under :root
+     rather than behind a .dark class. Every value below is the SAME
+     color already defined above; this block only gives shadcn
+     components the variable names they expect, without introducing a
+     second, divergent palette. Bare hex (not wrapped in a color
+     function) so Tailwind's opacity modifiers like bg-primary/50 work. */
+  --background: var(--ink-1);
+  --foreground: var(--paper);
+  --card: var(--ink-2);
+  --card-foreground: var(--paper);
+  --popover: var(--ink-2);
+  --popover-foreground: var(--paper);
+  --primary: var(--accent);
+  --primary-foreground: var(--paper);
+  --secondary: var(--ink-3);
+  --secondary-foreground: var(--paper);
+  --muted: var(--ink-2);
+  --muted-foreground: var(--paper-dim);
+  --accent-color: var(--ink-3); /* shadcn's hover/accent surface -- distinct from our --accent brand violet */
+  --accent-foreground: var(--paper);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--paper);
+  --border: var(--ink-border);
+  --input: var(--ink-border);
+  --ring: var(--accent-strong);
+  --radius: 14px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent-color);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ink-1);
+  color: var(--paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(124, 92, 255, 0.15), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(6, 182, 212, 0.08), transparent 30%),
+    #09090b;
+
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+input {
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--paper);
+}
+
+/* Visible keyboard focus everywhere -- accessibility floor, not optional */
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-border);
+  border-radius: var(--radius-pill);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
