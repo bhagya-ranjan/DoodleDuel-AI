@@ -213,7 +213,7 @@ return (
 
   <div className="space-y-3">
 
-    <label className="text-sm font-medium text-zinc-300">
+    <label className="text-sm font-medium text-zinc-300 pb-2">
       Nickname
     </label>
 
@@ -262,7 +262,7 @@ return (
 
   <div className="space-y-3">
 
-    <label className="text-sm font-medium text-zinc-300">
+    <label className="text-sm font-medium text-zinc-300 pb-2">
       Room Code
     </label>
 
